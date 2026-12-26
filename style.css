@@ -1,0 +1,84 @@
+:root {
+  --bg: #faf8f3;
+  --fg: #262320;
+  --muted: #7a746b;
+  --line: #e6e1d6;
+  --accent: #8a5a2b;
+  --reading-size: 19px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161513; --fg: #d8d3c9; --muted: #908a80; --line: #2e2b27; --accent: #d0a070; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button, select, .button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.button { display: inline-flex; align-items: center; }
+button:disabled { opacity: .35; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+#library { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 26px; margin: 0 0 20px; }
+h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 32px 0 4px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+#status { color: var(--muted); font-size: 14px; min-height: 1.4em; white-space: pre-line; }
+.books { list-style: none; margin: 0; padding: 0; }
+.books li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.books .title {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  padding: 16px 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.books .side { flex: none; font-size: 13px; color: var(--muted); }
+
+.bar {
+  position: sticky;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  background: var(--bg);
+}
+header.bar { top: 0; border-bottom: 1px solid var(--line); padding-top: max(8px, env(safe-area-inset-top)); }
+footer.bar { bottom: 0; border-top: 1px solid var(--line); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+#chapters { flex: 1; min-width: 0; text-overflow: ellipsis; background: var(--bg); }
+#progress { font-size: 13px; color: var(--muted); }
+
+#content {
+  max-width: 38em;
+  margin: 0 auto;
+  padding: 32px 22px 56px;
+  min-height: calc(100dvh - 122px);
+  font-family: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif;
+  font-size: var(--reading-size);
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#content h2 { font-size: 1.3em; color: var(--fg); margin: 0 0 1.6em; }
+#content p { margin: 0 0 .9em; }

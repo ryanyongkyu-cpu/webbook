@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>내 서재</title>
+  <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="library">
+    <h1>내 서재</h1>
+    <div class="actions">
+      <button id="connect" class="primary">구글 드라이브 연결</button>
+      <label class="button">파일 열기<input id="file" type="file" accept=".txt,text/plain" hidden></label>
+    </div>
+    <p id="status" role="status"></p>
+
+    <section id="offline-section" hidden>
+      <h2>이 기기에 저장한 책</h2>
+      <ul id="offline-list" class="books"></ul>
+    </section>
+
+    <section id="drive-section" hidden>
+      <h2>드라이브의 책</h2>
+      <ul id="drive-list" class="books"></ul>
+    </section>
+  </main>
+
+  <div id="reader" hidden>
+    <header class="bar">
+      <button id="back">서재</button>
+      <select id="chapters" aria-label="챕터 선택"></select>
+      <button id="size" aria-label="글자 크기 바꾸기">가</button>
+    </header>
+    <article id="content"></article>
+    <footer class="bar">
+      <button id="prev">← 이전장</button>
+      <span id="progress"></span>
+      <button id="next">다음장 →</button>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="parser.js"></script>
+  <script src="storage.js"></script>
+  <script src="drive.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

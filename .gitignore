@@ -1,0 +1,4 @@
+books/
+.claude/
+.DS_Store
+client_secret*
